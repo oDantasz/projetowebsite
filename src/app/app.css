@@ -1,0 +1,45 @@
+/* CABEÇALHO */
+header.topo {
+  position: fixed;
+  justify-content: flex-start;
+  gap: 20px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #C3B799;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 0;
+  z-index: 1000;
+}
+
+/* NOME DA LOJA */
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Afastar conteúdo do header fixo */
+main, .conteudo {
+  margin-top: 90px; /* ALTURA DO CABEÇALHO */
+}
+
+.acoes {
+  margin-left: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.btn-icone {
+  background: #f5f5f5;
+  border: none;
+  font-size: 20px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}

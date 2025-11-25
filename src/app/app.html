@@ -1,0 +1,27 @@
+<header class="topo">
+  <div class="logo">Minha Loja</div>
+
+  <div class="acoes">
+    <button class="btn-icone"><i class="fa fa-search"></i></button>
+    <button class="btn-icone"><i class="fa fa-shopping-cart"></i></button>
+  </div>
+</header>
+
+<main class="conteudo">
+  <router-outlet></router-outlet>
+</main>
+
+<header class="topo">
+  <div class="logo">Chapéus Store</div>
+
+  <div class="acoes">
+    <button class="btn-icone">
+      🔍
+    </button>
+
+    <button class="btn-icone" [routerLink]="['/carrinho']">
+      🛒
+    </button>
+  </div>
+</header>
+

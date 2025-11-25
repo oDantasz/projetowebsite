@@ -1,0 +1,51 @@
+<div class="cart-container">
+
+  <h1>Seu Carrinho</h1>
+
+  <!-- Se estiver vazio -->
+  <div *ngIf="cart.length === 0">
+    <p>O carrinho está vazio.</p>
+  </div>
+
+  <!-- Lista os produtos -->
+  <div *ngIf="cart.length > 0">
+
+    <div class="cart-item" *ngFor="let item of cart">
+
+      <div class="info">
+        <strong>{{ item.name }}</strong>
+        <p>Preço unitário: {{ item.price | currency:'BRL' }}</p>
+        <p>Total: {{ item.price * item.quantity | currency:'BRL' }}</p>
+      </div>
+
+      <div class="actions">
+
+        <button (click)="changeQty(item.id, item.quantity - 1)">
+          -
+        </button>
+
+        <input 
+          type="number" 
+          [value]="item.quantity"
+          (input)="changeQty(item.id, $any($event.target).value)" />
+
+        <button (click)="changeQty(item.id, item.quantity + 1)">
+          +
+        </button>
+
+        <button class="remove" (click)="remove(item.id)">
+          Remover
+        </button>
+
+      </div>
+
+    </div>
+
+    <h2>Total geral: {{ total | currency:'BRL' }}</h2>
+
+    <button class="finalizar" (click)="finalize()">
+      Finalizar Pedido
+    </button>
+
+  </div>
+</div>

@@ -1,0 +1,39 @@
+.detalhes-container {
+  display: flex;
+  gap: 30px;
+  margin: 40px;
+  align-items: flex-start;
+}
+
+.imagem-produto {
+  width: 350px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.info {
+  max-width: 500px;
+}
+
+.preco {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.btn-comprar {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #00a650;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-comprar:hover {
+  background: #008f45;
+}
