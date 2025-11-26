@@ -1,5 +1,5 @@
 <div class="lista-produtos">
-  <div class="card" *ngFor="let p of produtos">
+  <div class="card" *ngFor="let p of produtosFiltrados">
 
     <img [src]="p.imagem" alt="{{ p.nome }}" />
 
@@ -9,16 +9,15 @@
       {{ p.preco | currency:'BRL':'symbol':'1.2-2' }}
     </p>
 
-<div class="botoes">
-  <button class="btn detalhes" [routerLink]="['/produto', p.id]">
-    Detalhes
-  </button>
+    <div class="botoes">
+      <button class="btn detalhes" [routerLink]="['/produto', p.id]">
+        Detalhes
+      </button>
 
-  <button class="btn carrinho" (click)="addToCart(p)">
-      Comprar
-  </button>
-</div>
-
+      <button class="btn carrinho" (click)="addToCart(p)">
+        Comprar
+      </button>
+    </div>
 
   </div>
 </div>

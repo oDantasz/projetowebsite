@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { Carservice } from '../carrinho/carrinho.service';
 
 @Component({
   selector: 'app-detalhes',
@@ -10,6 +11,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./detalhes.css']
 })
 export class DetalhesComponent {
+  
 
   produto: any;
 
@@ -156,11 +158,27 @@ produtos = [
   }
 ];
 
-  constructor(private route: ActivatedRoute) {}
+addToCart() {
+  const item = {
+    id: this.produto.id,
+    name: this.produto.nome,
+    price: this.produto.preco,
+    image: this.produto.imagem,
+    quantity: 1
+  };
+
+  this.cartService.addToCart(item);
+
+  alert(`${this.produto.nome} foi adicionado ao carrinho!`);
+}
+
+  constructor(
+  private route: ActivatedRoute,
+  private cartService: Carservice
+) {}
 
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.produto = this.produtos.find(p => p.id === id);
   }
-
 }

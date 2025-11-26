@@ -1,0 +1,19 @@
+<div class="forgot-container">
+  <h2>Recuperar senha</h2>
+
+  <p>Digite o e-mail cadastrado para receber o link de recuperação.</p>
+
+  <form (ngSubmit)="recoverPassword()">
+    <input 
+      type="email" 
+      placeholder="Seu e-mail"
+      [(ngModel)]="email"
+      name="email"
+      required
+    />
+
+    <button type="submit">Enviar link</button>
+  </form>
+
+  <a routerLink="/login" class="back-link">Voltar para o login</a>
+</div>

@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLinkWithHref } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { SearchService } from './search.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLinkWithHref],
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, FormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('loja-online');
+
+  searchQuery = '';
+
+  constructor(private searchService: SearchService) {}
+
+  onSearchChange() {
+    this.searchService.updateSearch(this.searchQuery);
+  }
 }

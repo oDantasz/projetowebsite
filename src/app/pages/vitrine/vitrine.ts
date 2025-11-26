@@ -1,18 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { Carservice } from '../../carrinho/carrinho.service';
+import { Subscription } from 'rxjs';
+import { SearchService } from '../../search.service';
 
 @Component({
   selector: 'app-vitrine',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './vitrine.html',
   styleUrls: ['./vitrine.css']
 })
-export class VitrineComponent {
-
-  constructor(private cartService: Carservice) {}
+export class VitrineComponent implements OnInit, OnDestroy {
 
   produtos = [
     {
@@ -156,15 +155,38 @@ export class VitrineComponent {
       descricao: 'Clássico trilby com aba curta, leve e extremamente elegante.'
     }
   ];
-  addToCart(produto: any) {
-    this.cartService.addToCart({
-      id: produto.id,
-      name: produto.nome,
-      price: produto.preco,
-      image: produto.imagem,
-      quantity: 1
-    });
 
-    alert('&{produto.nome} foi adicionado ao carrinho!');
+  produtosFiltrados = [...this.produtos];
+
+  /** 👇 ESTA É A PROPRIEDADE QUE ESTÁ FALTANDO */
+  sub!: Subscription;
+
+  constructor(private searchService: SearchService) {}
+
+  ngOnInit() {
+    this.sub = this.searchService.searchTerm.subscribe(texto => {
+      this.filtrar(texto);
+    });
+  }
+
+  ngOnDestroy() {
+    if (this.sub) this.sub.unsubscribe();
+  }
+
+  filtrar(busca: string) {
+    const termo = busca.toLowerCase().trim();
+
+    if (!termo) {
+      this.produtosFiltrados = [...this.produtos];
+      return;
+    }
+
+    this.produtosFiltrados = this.produtos.filter(p =>
+      p.nome.toLowerCase().includes(termo)
+    );
+  }
+
+  addToCart(p: any) {
+    console.log("Adicionar ao carrinho:", p);
   }
 }

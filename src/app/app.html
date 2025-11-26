@@ -1,27 +1,25 @@
 <header class="topo">
-  <div class="logo">Minha Loja</div>
+
+  <div class="logo">Chapéus Store</div>
+
+  <!-- Barra de pesquisa fixa -->
+  <input
+    class="barra-pesquisa"
+    type="text"
+    placeholder="Buscar produtos..."
+    [(ngModel)]="searchQuery"
+    (input)="onSearchChange()"
+  />
 
   <div class="acoes">
-    <button class="btn-icone"><i class="fa fa-search"></i></button>
-    <button class="btn-icone"><i class="fa fa-shopping-cart"></i></button>
+    <!-- Botão do carrinho -->
+    <button class="btn-icone" [routerLink]="['/carrinho']">
+      🛒
+    </button>
   </div>
+
 </header>
 
 <main class="conteudo">
   <router-outlet></router-outlet>
 </main>
-
-<header class="topo">
-  <div class="logo">Chapéus Store</div>
-
-  <div class="acoes">
-    <button class="btn-icone">
-      🔍
-    </button>
-
-    <button class="btn-icone" [routerLink]="['/carrinho']">
-      🛒
-    </button>
-  </div>
-</header>
-

@@ -1,0 +1,40 @@
+<div class="container">
+  <div class="card">
+    <h2>Entrar</h2>
+
+    <form (ngSubmit)="onSubmit()" #form="ngForm">
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control"
+          [(ngModel)]="email"
+          required>
+      </div>
+
+      <!-- Senha -->
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input
+          type="password"
+          id="senha"
+          name="senha"
+          class="form-control"
+          [(ngModel)]="senha"
+          required>
+      </div>
+
+      <button class="btn-login" type="submit">Entrar</button>
+
+      <p class="cadastre-se">
+        Ainda não tem conta?
+        <a routerLink="/cadastrar">Cadastre-se</a>
+      </p>
+
+    </form>
+  </div>
+</div>
